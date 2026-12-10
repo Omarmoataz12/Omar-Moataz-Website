@@ -10,6 +10,168 @@ const firebaseConfig = {
 const ADMIN_UID = "9YhegNdQw6V0NQOUjdTe6MuJzSn1";
 const SDK = "https://www.gstatic.com/firebasejs/13.3.0/";
 
+/* ---------- language ---------- */
+const I18N = {
+  "عمر معتز | مصمم ومطور مواقع": "Omar Moataz | Web Designer & Developer",
+  "تخطي إلى المحتوى": "Skip to content",
+  "التنقل الرئيسي": "Main navigation",
+  "عمر معتز — الصفحة الرئيسية": "Omar Moataz — home page",
+  "عمر معتز": "Omar Moataz",
+  "مصمم ومطور مواقع": "Web Designer & Developer",
+  "نبذة عني": "About",
+  "خدماتي": "Services",
+  "آراء العملاء": "Reviews",
+  "تواصل معي": "Contact",
+  "واتساب": "WhatsApp",
+  "فتح القائمة": "Open menu",
+  "إغلاق القائمة": "Close menu",
+  "مصمم ومطور مواقع · القاهرة": "Web Designer & Developer · Cairo",
+  "مصمم": "Web",
+  "ومطور مواقع": "designer & developer",
+  "بصمم وبطور مواقع إلكترونية سريعة وسهلة الاستخدام — مواقع شخصية، متاجر، ومنصات تعليمية. من أول التصميم لحد ما الموقع يشتغل على كل الأجهزة.": "I design and build fast, easy-to-use websites: personal sites, stores and learning platforms. From the first design through to working on every device.",
+  "ابدأ مشروعك": "Start your project",
+  "اعرف خدماتي": "See my services",
+  "أفكار إبداعية": "Creative ideas",
+  "جودة عالية": "High quality",
+  "دعم مستمر": "Ongoing support",
+  "التزام بالمواعيد": "On-time delivery",
+  "صورة عمر معتز": "Omar Moataz",
+  "مين أنا؟": "Who am I?",
+  "مطور مواقع من القاهرة، بحوّل الفكرة لموقع شغال.": "A web developer from Cairo who turns an idea into a working site.",
+  "أنا عمر معتز، مصمم ومطور مواقع. بشتغل على المشروع من أوله لآخره: تخطيط الصفحات، التصميم، والبرمجة، لحد ما الموقع ينزل ويشتغل على الموبايل والكمبيوتر.": "I'm Omar Moataz, a web designer and developer. I take a project from start to finish: page planning, design and code, until the site is live on phones and desktop.",
+  "بحب الموقع يكون سريع وبسيط في نفس الوقت — الزائر يوصل للي هو عايزه في أقل خطوات، وصاحب الموقع يقدر يعدّل فيه بسهولة. بستخدم HTML وCSS وJavaScript، وFirebase لما المشروع يحتاج تسجيل دخول أو قاعدة بيانات، وبنشر المواقع على GitHub Pages.": "I like sites that are fast and simple at the same time: visitors reach what they want in the fewest steps, and owners can edit easily. I work with HTML, CSS and JavaScript, Firebase when a project needs sign-in or a database, and I publish sites on GitHub Pages.",
+  "التقنيات": "Technologies",
+  "إيه اللي بقدمه؟": "What I offer",
+  "خدمات تصميم وتطوير مواقع، من الصفحة الواحدة للمنصة الكاملة.": "Web design and development, from a single page to a full platform.",
+  "تصميم المواقع": "Web design",
+  "مواقع شخصية وتجارية، منصات تعليمية، وتصميم متوافق مع الموبايل للأفراد والشركات.": "Personal and business sites, learning platforms, and mobile-friendly design for individuals and companies.",
+  "البرمجة": "Development",
+  "برمجة الصفحات والوظائف، تسجيل دخول وقواعد بيانات، وتعديل وتطوير مواقع موجودة.": "Building pages and features, sign-in and databases, and improving sites that already exist.",
+  "الاختبارات والمراجعات": "Testing & review",
+  "تجربة الموقع على الموبايل والكمبيوتر، مراجعة الأخطاء، ودعم فني بعد التسليم.": "Testing on phone and desktop, bug checks, and support after delivery.",
+  "إيه رأي اللي اشتغلت معاهم؟": "What people I worked with say",
+  "الآراء بتنشر بعد المراجعة والموافقة. لو اشتغلت معايا، يسعدني تقييمك.": "Reviews are published after approval. If we worked together, I'd be glad to have your feedback.",
+  "قيّم تجربتك": "Rate your experience",
+  "التقييم بيوصلني أول وأنا بنشره بعد كده.": "Your review comes to me first, and I publish it afterwards.",
+  "اسمك أو اسم النشاط": "Your name or business",
+  "مثال: أحمد محمد": "e.g. Ahmed Mohamed",
+  "التقييم": "Rating",
+  "اختار تقييمك": "Choose your rating",
+  "★★★★★ ممتاز": "★★★★★ Excellent",
+  "★★★★ جيد جدًا": "★★★★ Very good",
+  "★★★ جيد": "★★★ Good",
+  "★★ يحتاج تحسين": "★★ Needs work",
+  "★ ضعيف": "★ Poor",
+  "رأيك": "Your review",
+  "اكتب رأيك في التعامل أو المشروع": "Tell me about working together or the project",
+  "إرسال التقييم": "Send review",
+  "عندك فكرة؟ خلينا نتكلم": "Have an idea? Let's talk",
+  "اختار الطريقة اللي تريحك — واتساب أسرع حاجة.": "Pick whatever suits you. WhatsApp is the fastest.",
+  "بريد إلكتروني": "Email",
+  "فيسبوك": "Facebook",
+  "صفحتي على فيسبوك": "My Facebook page",
+  "اطلب موقعك": "Request your site",
+  "اسمك": "Your name",
+  "بريدك الإلكتروني (اختياري)": "Your email (optional)",
+  "نوع الموقع المطلوب": "Type of site",
+  "اختار النوع": "Choose a type",
+  "موقع شخصي": "Personal site",
+  "موقع تجاري": "Business site",
+  "منصة تعليمية": "Learning platform",
+  "صفحة هبوط": "Landing page",
+  "تعديل موقع موجود": "Improve an existing site",
+  "نوع آخر": "Something else",
+  "تفاصيل المشروع": "Project details",
+  "عايز موقع إيه، ولكام صفحة، وعندك تصميم جاهز؟": "What do you need, how many pages, and do you have a design ready?",
+  "إرسال الطلب": "Send request",
+  "لوحة تحكم الموقع": "Site dashboard",
+  "تسجيل دخول صاحب الموقع فقط": "Owner sign-in only",
+  "البريد الإلكتروني": "Email",
+  "كلمة المرور": "Password",
+  "تسجيل الدخول": "Sign in",
+  "إدارة الطلبات والتقييمات": "Manage requests and reviews",
+  "تسجيل الخروج": "Sign out",
+  "طلبات العملاء": "Client requests",
+  "جارٍ التحميل...": "Loading...",
+  "التقييمات": "Reviews",
+  "معاً نحو عالم أفضل": "Together toward a better world",
+  "عمر معتز — جميع الحقوق محفوظة": "Omar Moataz — All rights reserved",
+  "دخول الأدمن": "Admin sign-in",
+  "تواصل على واتساب": "Contact on WhatsApp",
+  "جارٍ إرسال الطلب...": "Sending your request...",
+  "وصل طلبك. هتواصل معاك على واتساب أو البريد قريبًا.": "Got your request. I'll get back to you on WhatsApp or email soon.",
+  "تعذر الإرسال. جرّب تاني، أو كلمني على واتساب مباشرة.": "Couldn't send it. Try again, or message me on WhatsApp.",
+  "جارٍ إرسال التقييم...": "Sending your review...",
+  "وصل تقييمك، وهينشر بعد المراجعة. شكرًا ليك!": "Got your review. It goes live after approval. Thank you!",
+  "حصلت مشكلة في الإرسال. جرّب تاني بعد شوية.": "Something went wrong. Try again in a little while.",
+  "لسه مفيش تقييمات منشورة.": "No reviews published yet.",
+  "عميل": "Client",
+  "جارٍ تسجيل الدخول...": "Signing in...",
+  "تعذر تسجيل الدخول. راجع البريد وكلمة المرور.": "Couldn't sign in. Check your email and password.",
+  "هذا الحساب غير مصرح له بدخول لوحة التحكم.": "This account isn't allowed into the dashboard.",
+  "جارٍ تحميل الطلبات...": "Loading requests...",
+  "جارٍ تحميل التقييمات...": "Loading reviews...",
+  "لا توجد طلبات حتى الآن.": "No requests yet.",
+  "لا توجد تقييمات حتى الآن.": "No reviews yet.",
+  "بدون اسم": "No name",
+  "طلب": "Request",
+  "بدون بريد": "No email",
+  "الحالة:": "Status:",
+  "تم التواصل": "Contacted",
+  "حذف": "Delete",
+  "موافقة": "Approve",
+  "رفض": "Reject"
+};
+const LANG_KEY = "lang";
+let lang = "ar";
+try { lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar"; } catch (e) {}
+const t = (ar) => (lang === "en" ? (I18N[ar] || ar) : ar);
+
+const i18nNodes = [];
+function collectI18n() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const key = (node.nodeValue || "").trim();
+    if (key && I18N[key]) i18nNodes.push({ node, raw: node.nodeValue, key });
+  }
+  document.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach((el) => {
+    ["placeholder", "aria-label", "title", "alt"].forEach((attr) => {
+      const value = el.getAttribute(attr);
+      if (value && I18N[value.trim()]) i18nNodes.push({ el, attr, raw: value, key: value.trim() });
+    });
+  });
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+  i18nNodes.forEach((item) => {
+    const value = lang === "en" ? item.raw.replace(item.key, I18N[item.key]) : item.raw;
+    if (item.node) item.node.nodeValue = value;
+    else item.el.setAttribute(item.attr, value);
+  });
+  document.title = t("عمر معتز | مصمم ومطور مواقع");
+  const btn = document.getElementById("langBtn");
+  if (btn) {
+    btn.textContent = lang === "en" ? "ع" : "EN";
+    btn.setAttribute("aria-label", lang === "en" ? "التبديل إلى العربية" : "Switch to English");
+  }
+}
+
+collectI18n();
+applyLang();
+
+document.getElementById("langBtn")?.addEventListener("click", () => {
+  lang = lang === "en" ? "ar" : "en";
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  applyLang();
+  if (typeof loadPublicReviews === "function") loadPublicReviews();
+  const dash = document.getElementById("adminDashboard");
+  if (dash && !dash.hidden && typeof loadAdminData === "function") loadAdminData();
+});
+
+
 let firebasePromise = null;
 function firebase() {
   if (!firebasePromise) {
@@ -96,7 +258,7 @@ requestForm?.addEventListener("submit", async (event) => {
   const data = new FormData(requestForm);
   button.disabled = true;
   requestStatus.classList.remove("err");
-  requestStatus.textContent = "جارٍ إرسال الطلب...";
+  requestStatus.textContent = t("جارٍ إرسال الطلب...");
   try {
     const { db, dbMod } = await firebase();
     await dbMod.addDoc(dbMod.collection(db, "requests"), {
@@ -108,11 +270,11 @@ requestForm?.addEventListener("submit", async (event) => {
       createdAt: dbMod.serverTimestamp()
     });
     requestForm.reset();
-    requestStatus.textContent = "وصل طلبك. هتواصل معاك على واتساب أو البريد قريبًا.";
+    requestStatus.textContent = t("وصل طلبك. هتواصل معاك على واتساب أو البريد قريبًا.");
   } catch (err) {
     console.error(err);
     requestStatus.classList.add("err");
-    requestStatus.textContent = "تعذر الإرسال. جرّب تاني، أو كلمني على واتساب مباشرة.";
+    requestStatus.textContent = t("تعذر الإرسال. جرّب تاني، أو كلمني على واتساب مباشرة.");
   } finally {
     button.disabled = false;
   }
@@ -127,7 +289,7 @@ reviewForm?.addEventListener("submit", async (event) => {
   const data = new FormData(reviewForm);
   button.disabled = true;
   reviewStatus.classList.remove("err");
-  reviewStatus.textContent = "جارٍ إرسال التقييم...";
+  reviewStatus.textContent = t("جارٍ إرسال التقييم...");
   try {
     const { db, dbMod } = await firebase();
     await dbMod.addDoc(dbMod.collection(db, "reviews"), {
@@ -138,11 +300,11 @@ reviewForm?.addEventListener("submit", async (event) => {
       createdAt: dbMod.serverTimestamp()
     });
     reviewForm.reset();
-    reviewStatus.textContent = "وصل تقييمك، وهينشر بعد المراجعة. شكرًا ليك!";
+    reviewStatus.textContent = t("وصل تقييمك، وهينشر بعد المراجعة. شكرًا ليك!");
   } catch (err) {
     console.error(err);
     reviewStatus.classList.add("err");
-    reviewStatus.textContent = "حصلت مشكلة في الإرسال. جرّب تاني بعد شوية.";
+    reviewStatus.textContent = t("حصلت مشكلة في الإرسال. جرّب تاني بعد شوية.");
   } finally {
     button.disabled = false;
   }
@@ -160,7 +322,7 @@ async function loadPublicReviews() {
     if (snapshot.empty) {
       const empty = document.createElement("p");
       empty.className = "status";
-      empty.textContent = "لسه مفيش تقييمات منشورة.";
+      empty.textContent = t("لسه مفيش تقييمات منشورة.");
       holder.append(empty);
     }
     snapshot.forEach((item) => {
@@ -168,7 +330,7 @@ async function loadPublicReviews() {
       const card = document.createElement("article");
       card.className = "public-review";
       const name = document.createElement("b");
-      name.textContent = value.reviewer || "عميل";
+      name.textContent = value.reviewer || t("عميل");
       const stars = document.createElement("div");
       stars.className = "stars";
       stars.textContent = "★".repeat(Math.max(1, Math.min(5, Number(value.rating) || 5)));
@@ -222,7 +384,7 @@ document.getElementById("adminLoginBtn")?.addEventListener("click", async () => 
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
   adminStatus.classList.remove("err");
-  adminStatus.textContent = "جارٍ تسجيل الدخول...";
+  adminStatus.textContent = t("جارٍ تسجيل الدخول...");
   try {
     const { auth, authMod } = await firebase();
     await authMod.signInWithEmailAndPassword(auth, email, password);
@@ -230,7 +392,7 @@ document.getElementById("adminLoginBtn")?.addEventListener("click", async () => 
   } catch (err) {
     console.error(err);
     adminStatus.classList.add("err");
-    adminStatus.textContent = "تعذر تسجيل الدخول. راجع البريد وكلمة المرور.";
+    adminStatus.textContent = t("تعذر تسجيل الدخول. راجع البريد وكلمة المرور.");
   }
 });
 
@@ -247,7 +409,7 @@ async function watchAdmin() {
     dashboard.hidden = !isAdmin;
     if (user && !isAdmin) {
       authMod.signOut(auth);
-      adminStatus.textContent = "هذا الحساب غير مصرح له بدخول لوحة التحكم.";
+      adminStatus.textContent = t("هذا الحساب غير مصرح له بدخول لوحة التحكم.");
     }
     if (isAdmin) loadAdminData();
   });
@@ -257,8 +419,8 @@ async function loadAdminData() {
   const reqBox = document.getElementById("adminRequests");
   const revBox = document.getElementById("adminReviews");
   dashboardStatus.textContent = "";
-  reqBox.textContent = "جارٍ تحميل الطلبات...";
-  revBox.textContent = "جارٍ تحميل التقييمات...";
+  reqBox.textContent = t("جارٍ تحميل الطلبات...");
+  revBox.textContent = t("جارٍ تحميل التقييمات...");
   try {
     const { db, dbMod } = await firebase();
     const [reqSnap, revSnap] = await Promise.all([
@@ -267,26 +429,26 @@ async function loadAdminData() {
     ]);
     reqBox.replaceChildren();
     revBox.replaceChildren();
-    if (reqSnap.empty) reqBox.textContent = "لا توجد طلبات حتى الآن.";
+    if (reqSnap.empty) reqBox.textContent = t("لا توجد طلبات حتى الآن.");
     reqSnap.forEach((item) => {
       const value = item.data();
       const box = document.createElement("div");
       box.className = "admin-item";
       const title = document.createElement("b");
-      title.textContent = `${value.name || "بدون اسم"} | ${value.type || "طلب"}`;
+      title.textContent = `${value.name || t("بدون اسم")} | ${value.type || t("طلب")}`;
       const details = document.createElement("p");
-      details.textContent = `${value.email || "بدون بريد"} — ${value.details || ""}`;
+      details.textContent = `${value.email || t("بدون بريد")} — ${value.details || ""}`;
       const state = document.createElement("small");
-      state.textContent = `الحالة: ${value.status || "new"}`;
+      state.textContent = `${t("الحالة:")} ${value.status || "new"}`;
       box.append(title, details, state);
       const done = document.createElement("button");
-      done.textContent = "تم التواصل";
+      done.textContent = t("تم التواصل");
       done.onclick = async () => {
         await dbMod.updateDoc(dbMod.doc(db, "requests", item.id), { status: "contacted" });
         loadAdminData();
       };
       const del = document.createElement("button");
-      del.textContent = "حذف";
+      del.textContent = t("حذف");
       del.onclick = async () => {
         if (confirm("حذف الطلب نهائيًا؟")) {
           await dbMod.deleteDoc(dbMod.doc(db, "requests", item.id));
@@ -296,13 +458,13 @@ async function loadAdminData() {
       box.append(done, del);
       reqBox.append(box);
     });
-    if (revSnap.empty) revBox.textContent = "لا توجد تقييمات حتى الآن.";
+    if (revSnap.empty) revBox.textContent = t("لا توجد تقييمات حتى الآن.");
     revSnap.forEach((item) => {
       const value = item.data();
       const box = document.createElement("div");
       box.className = "admin-item";
       const title = document.createElement("b");
-      title.textContent = `${value.reviewer || "عميل"} | ${value.rating || 0}/5`;
+      title.textContent = `${value.reviewer || t("عميل")} | ${value.rating || 0}/5`;
       const comment = document.createElement("p");
       comment.textContent = value.comment || "";
       const state = document.createElement("small");
@@ -310,7 +472,7 @@ async function loadAdminData() {
       box.append(title, comment, state);
       if (value.status !== "approved") {
         const approve = document.createElement("button");
-        approve.textContent = "موافقة ونشر";
+        approve.textContent = t("موافقة ونشر");
         approve.onclick = async () => {
           await dbMod.updateDoc(dbMod.doc(db, "reviews", item.id), { status: "approved" });
           loadAdminData();
@@ -319,7 +481,7 @@ async function loadAdminData() {
         box.append(approve);
       }
       const del = document.createElement("button");
-      del.textContent = "حذف";
+      del.textContent = t("حذف");
       del.onclick = async () => {
         if (confirm("حذف التقييم نهائيًا؟")) {
           await dbMod.deleteDoc(dbMod.doc(db, "reviews", item.id));
@@ -333,6 +495,6 @@ async function loadAdminData() {
   } catch (err) {
     console.error(err);
     dashboardStatus.classList.add("err");
-    dashboardStatus.textContent = "تعذر تحميل البيانات. تأكد من قواعد Firestore.";
+    dashboardStatus.textContent = t("تعذر تحميل البيانات. تأكد من قواعد Firestore.");
   }
 }
