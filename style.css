@@ -9,6 +9,7 @@
   --font:"Tajawal","Segoe UI",Tahoma,system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
 body{
   margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
