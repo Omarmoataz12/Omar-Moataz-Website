@@ -81,7 +81,7 @@ if ("IntersectionObserver" in window && navLinks.length) {
     },
     { rootMargin: "-45% 0px -50% 0px" }
   );
-  ["about", "services", "work", "reviews", "contact"].forEach((id) => {
+  ["about", "services", "reviews", "contact"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) spy.observe(el);
   });
@@ -210,7 +210,12 @@ document.getElementById("openAdminBtn")?.addEventListener("click", () => {
   panel.scrollIntoView({ behavior: "smooth", block: "start" });
   if (!adminWatching) {
     adminWatching = true;
-      }
+    watchAdmin();
+  }
+});
+
+document.getElementById("adminPassword")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); document.getElementById("adminLoginBtn")?.click(); }
 });
 
 document.getElementById("adminLoginBtn")?.addEventListener("click", async () => {
@@ -221,6 +226,7 @@ document.getElementById("adminLoginBtn")?.addEventListener("click", async () => 
   try {
     const { auth, authMod } = await firebase();
     await authMod.signInWithEmailAndPassword(auth, email, password);
+    adminStatus.textContent = "";
   } catch (err) {
     console.error(err);
     adminStatus.classList.add("err");
@@ -330,4 +336,3 @@ async function loadAdminData() {
     dashboardStatus.textContent = "تعذر تحميل البيانات. تأكد من قواعد Firestore.";
   }
 }
-
