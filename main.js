@@ -98,6 +98,7 @@ const I18N = {
   "عمر معتز — جميع الحقوق محفوظة": "Omar Moataz — All rights reserved",
   "دخول الأدمن": "Admin sign-in",
   "تواصل على واتساب": "Contact on WhatsApp",
+  "تحميل التطبيق": "Get the app",
   "جارٍ إرسال الطلب...": "Sending your request...",
   "وصل طلبك. هتواصل معاك على واتساب أو البريد قريبًا.": "Got your request. I'll get back to you on WhatsApp or email soon.",
   "تعذر الإرسال. جرّب تاني، أو كلمني على واتساب مباشرة.": "Couldn't send it. Try again, or message me on WhatsApp.",
