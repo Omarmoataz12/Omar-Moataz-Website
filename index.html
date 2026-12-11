@@ -25,6 +25,11 @@
 <meta name="twitter:image" content="https://omarmoataz12.github.io/Omar-Moataz-Website/og.jpg">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عمر معتز">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -97,6 +102,7 @@
       <a href="#services">خدماتي</a>
       <a href="#reviews">آراء العملاء</a>
       <a href="#contact">تواصل معي</a>
+      <a href="download.html">تحميل التطبيق</a>
     </div>
   </div>
 </header>
@@ -325,5 +331,6 @@
 <a class="float-wa" href="https://wa.me/201501079889" aria-label="تواصل على واتساب" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"></use></svg></a>
 
 <script type="module" src="main.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>
