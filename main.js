@@ -121,7 +121,14 @@ const I18N = {
   "تم التواصل": "Contacted",
   "حذف": "Delete",
   "موافقة": "Approve",
-  "رفض": "Reject"
+  "رفض": "Reject",
+  "أعمالي": "Work",
+  "مشاريع اشتغلت عليها": "Projects I have built",
+  "مشاريع من تصميمي وبرمجتي، من أول الفكرة لحد ما تنزل للناس.": "Projects I designed and built, from the first idea through to launch.",
+  "موقع + تطبيق أندرويد": "Website + Android app",
+  "صيد مصر — دليل الصيد والأسماك": "Sid Masr — Egypt Fishing Guide",
+  "دليل عربي للصيد في مصر: العدة والعقد، طرق الصيد المصرية، الترخيص والقانون، أسعار سوق العبور، وأماكن الصيد — ومعاه أداة تعرف بيها نوع السمكة من صورة.": "An Arabic guide to fishing in Egypt: tackle and knots, Egyptian fishing methods, licensing and the law, Obour market fish prices and where to fish, plus a tool that identifies a fish from a photo.",
+  "زيارة الموقع": "Visit the site"
 };
 const LANG_KEY = "lang";
 let lang = "ar";
