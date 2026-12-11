@@ -138,6 +138,7 @@ p{margin:0}
 }
 .work-thumb span{font-size:1.6rem;font-weight:800;letter-spacing:.02em;color:#fff;opacity:.92;text-align:center;padding:0 14px}
 .work-card .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.work-card .tag{align-self:flex-start}
 .tag{font-size:.72rem;color:var(--cyan);border:1px solid rgba(42,210,255,.25);border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:8px}
 
 /* reviews */
