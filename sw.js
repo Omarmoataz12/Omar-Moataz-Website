@@ -1,5 +1,5 @@
 /* Omar Moataz — offline cache */
-const CACHE = "omar-site-v1";
+const CACHE = "omar-site-v2";
 const ASSETS = [
   "./",
   "./index.html",
