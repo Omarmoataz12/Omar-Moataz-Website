@@ -128,7 +128,32 @@ const I18N = {
   "موقع + تطبيق أندرويد": "Website + Android app",
   "صيد مصر — دليل الصيد والأسماك": "Sid Masr — Egypt Fishing Guide",
   "دليل عربي للصيد في مصر: العدة والعقد، طرق الصيد المصرية، الترخيص والقانون، أسعار سوق العبور، وأماكن الصيد — ومعاه أداة تعرف بيها نوع السمكة من صورة.": "An Arabic guide to fishing in Egypt: tackle and knots, Egyptian fishing methods, licensing and the law, Obour market fish prices and where to fish, plus a tool that identifies a fish from a photo.",
-  "زيارة الموقع": "Visit the site"
+  "زيارة الموقع": "Visit the site",
+  "الباقات": "Packages",
+  "الباقات والأسعار": "Packages & pricing",
+  "أسعار واضحة من الأول، تختار الباقة وتكلمني على واتساب.": "Clear prices from the start. Pick a package and message me on WhatsApp.",
+  "صفحة تعريفية": "Landing page",
+  "موقع كامل — 5 صفحات": "Full website — 5 pages",
+  "موقع + تطبيق": "Website + app",
+  "جنيه": "EGP",
+  "صفحة واحدة: مين أنت، خدماتك، وصور شغلك": "One page: who you are, your services and photos of your work",
+  "زر واتساب مباشر + لينكات السوشيال": "A direct WhatsApp button plus your social links",
+  "متوافقة مع الموبايل وسريعة": "Mobile-friendly and fast",
+  "اطلب الباقة": "Order this package",
+  "لحد 5 صفحات: خدماتك، أعمالك، عنك، وتواصل": "Up to 5 pages: services, work, about and contact",
+  "جاهز للظهور في جوجل (sitemap و robots)": "Ready to show up on Google (sitemap and robots)",
+  "سريع ومتوافق مع كل الشاشات": "Fast and fits every screen",
+  "كل اللي في الباقة اللي قبلها": "Everything in the package above",
+  "تطبيق أندرويد (APK) + صفحة تحميل": "Android app (APK) plus a download page",
+  "الأبلكيشن بيفتح الموقع، وأي تعديل بيوصله لوحده": "The app opens the site, and any change reaches it on its own",
+  "منصة تعليمية": "Learning platform",
+  "زيارة المنصة": "Visit the platform",
+  "علوم — إعدادي": "Science — prep school",
+  "لغة عربية — إعدادي": "Arabic — prep school",
+  "تكنولوجيا — إعدادي": "Technology — prep school",
+  "منصة امتحانات إلكترونية لمادة العلوم للمرحلة الإعدادية: الطالب بيدخل بكود تفعيل، يمتحن، ويشوف نتيجته في الحظة، والمستر بيدير الأسئلة والنتايج من لوحة تحكم. ومعاها تطبيق أندرويد.": "An online exam platform for science at prep school: a student signs in with an activation code, takes the exam and sees the result instantly, and the teacher manages questions and results from a dashboard. It comes with an Android app.",
+  "منصة امتحانات إلكترونية لمادة اللغة العربية للمرحلة الإعدادية: الطالب بيدخل بكود تفعيل، يمتحن، ويشوف نتيجته في الحظة، والمستر بيدير الأسئلة والنتايج من لوحة تحكم. ومعاها تطبيق أندرويد.": "An online exam platform for Arabic at prep school: a student signs in with an activation code, takes the exam and sees the result instantly, and the teacher manages questions and results from a dashboard. It comes with an Android app.",
+  "منصة امتحانات إلكترونية لمادة التكنولوجيا للمرحلة الإعدادية: الطالب بيدخل بكود تفعيل، يمتحن، ويشوف نتيجته في الحظة، والمستر بيدير الأسئلة والنتايج من لوحة تحكم. ومعاها تطبيق أندرويد.": "An online exam platform for technology at prep school: a student signs in with an activation code, takes the exam and sees the result instantly, and the teacher manages questions and results from a dashboard. It comes with an Android app."
 };
 const LANG_KEY = "lang";
 let lang = "ar";
@@ -351,6 +376,36 @@ async function loadPublicReviews() {
     console.warn("Reviews are not available right now.", err);
   }
 }
+/* ---------- featured testimonials ----------
+   A real quote goes in here as one line and it shows above the form:
+   { quote: "…", name: "أ/ …", role: "مدرس علوم — إعدادي", rating: 5 }
+   Leave it empty until a client gives you a line in their own words. */
+const FEATURED_REVIEWS = [];
+
+function renderFeaturedReviews() {
+  const holder = document.getElementById("featuredReviews");
+  if (!holder || !FEATURED_REVIEWS.length) return;
+  holder.replaceChildren();
+  FEATURED_REVIEWS.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "card featured-review";
+    const stars = document.createElement("div");
+    stars.className = "stars";
+    stars.textContent = "\u2605".repeat(Math.max(1, Math.min(5, Number(item.rating) || 5)));
+    const quote = document.createElement("p");
+    quote.className = "quote";
+    quote.textContent = "\u201c" + (item.quote || "") + "\u201d";
+    const who = document.createElement("b");
+    who.textContent = item.name || "";
+    const role = document.createElement("small");
+    role.textContent = item.role || "";
+    card.append(stars, quote, who, role);
+    holder.append(card);
+  });
+  holder.hidden = false;
+}
+renderFeaturedReviews();
+
 // Load published reviews only once the section is near the viewport.
 const reviewsSection = document.getElementById("reviews");
 if (reviewsSection && "IntersectionObserver" in window) {
@@ -506,3 +561,4 @@ async function loadAdminData() {
     dashboardStatus.textContent = t("تعذر تحميل البيانات. تأكد من قواعد Firestore.");
   }
 }
+
