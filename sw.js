@@ -1,5 +1,5 @@
 /* Omar Moataz — offline cache */
-const CACHE = "omar-site-v3";
+const CACHE = "omar-site-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -61,3 +61,4 @@ self.addEventListener("fetch", (event) => {
     })
   );
 });
+
